@@ -1,9 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { InterpolationDemo } from './components/interpolation-demo/interpolation-demo';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [RouterOutlet, InterpolationDemo],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

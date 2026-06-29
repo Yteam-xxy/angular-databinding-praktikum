@@ -1,0 +1,101 @@
+<div class="demo-container">
+    <h2>Property Binding Demo</h2>
+
+    <!-- 1. Input Element Properties -->
+     <div class="section">
+        <h3>1. Input Element Binding</h3>
+        <input type="text" [value]="inputValue" [placeholder]="placeholderText" [attr.maxlength]="maxlength" [readonly]="isReadonly">
+
+        <p>Input Value: {{ inputValue }}</p>
+        <p>Max Length: {{ maxlength }}</p>
+        <p>Read only: {{ isReadonly }}</p>
+
+        <button (click)="toggleReadonly()">{{ isReadonly ? 'Enable Edit' : 'Disable Edit' }}</button>
+     </div>
+
+     <!-- 2. button Properties -->
+      <div class="section">
+        <h3>2. Button Binding</h3>
+        <button [disabled]="isButtonDisabled" [style.background-Color]="buttonColor">{{ buttonText }}</button>
+
+        <button (click)="toggleDisable()">{{ isButtonDisabled ? 'Enable ' : 'Disable' }} Button</button>
+      </div>
+
+      <!-- 3. Image Properties -->
+      <div class="section">
+        <h3>3. Image Binding</h3>
+        <img [src]="imageUrl" [alt]="imageAlt" [width]="imageWidth" [height]="imageHeight">
+      </div>
+
+      <br><br>
+      <button (click)="changeImage()">Change Image</button>
+
+      <!-- 4. Link Properties -->
+        <div class="section">
+            <h3>4. Link Binding</h3>
+            <a [href]="websiteUrl" 
+            [title]="websiteTitle"
+            [target]="isExternal ? 'blank' : '_self'"> Visit {{ websiteTitle }}
+            </a>
+
+            <!-- 5. Style Binding -->
+            <div class="section">
+                <h3>5. Style Property Binding</h3>
+                <p 
+                [style.color]="textColor" 
+                [style.font-size.px]="fontSize">
+                [style.font-weight]="fontWeight"
+                [style.padding] ="padding">
+                Text dengan dymanic styling
+                </p>
+
+                <button (click)="increaseFontSize()">Increase Font Size</button>
+                <button (click)="decreaseSize()">Decrease Font Size</button>
+            </div>
+
+            <!-- 6. Class Binding -->
+             <div class="section">
+              <h3>6. Class Binding</h3>
+
+              <!-- single class -->
+               <div [class.active]="isActive" class="'box"> Single Class Binding (Active: {{ isActive }})
+               </div>
+
+               <!-- multiple classes -->
+                <div [class.highlighted]="isHighlighted" [class.error]="hasError" class="'box">
+                Multiple Class Binding
+                </div>
+
+                <!-- Class string -->
+                 <div [class]= "className">
+                  Class String Binding
+                 </div>
+
+                 <button (click)="toggleActive()">Toggle Active</button>
+                  <button (click)="toggleHighlight()">Toggle Highlight</button>
+             </div>
+             <!-- 7. Dynamic box -->
+              <div class="section">
+                <h3>7. Dynamic Box</h3>
+                <div 
+                [style.width.px]="boxWidth" 
+                [style.height.px]="boxHeight" 
+                [style.background-color]="boxBgColor"class="dynamic-box">
+                {{ boxWidth }} x {{ boxHeight }}
+                </div>
+                <p>Width: {{ boxWidth }}px, 
+                  Height: {{ boxHeight }}px</p>
+              </div>
+
+              <!-- 8. attribute Binding -->
+              <div class="section">
+                <h3>8. Attribute Binding</h3>
+                <table>
+                  <tr>
+                    <td [attr.colspan]="colspan">Cell with colspan {{ colspan }}</td>
+                  </tr>
+                </table>
+                <div [attr.data-id] ="dataId">Element with data-id</div>
+                <nav [attr.aria-label]="ariaLabel">Navigation</nav>
+              </div>
+</div>

@@ -1,0 +1,86 @@
+<div class="demo-container">
+    <h2>{{ title }}</h2>
+    <p>{{ description }}</p>
+
+    <!-- Basic Interpolation -->
+
+    <div class="section">
+        <h3>1. Basic Interpolation</h3>
+        <p>Title: {{ title }}</p>
+        <p>Description: {{ description }}</p>
+    </div>
+
+    <!-- Number Interpolation -->
+    <div class="section">
+        <h3>2. Number Interpolation</h3>
+        <p>Harga Satuan: {{ price }}</p>
+        <p>Quantity: {{ quantity }}</p>
+        <p>Total: {{ price * quantity }}</p>
+        <p>Formatted Total: {{ formatCurrency(price) }}</p>
+    </div>
+
+    <!-- Boolean Interpolation -->
+
+    <div class="section">
+        <h3>3. Boolean Interpolation</h3>
+        <p>Tersedia: {{ isAvailable }}</p>
+        <p>Diskon: {{ isDiscount }}</p>
+        <p>Status: {{ isAvailable ? 'Ready Stock' : 'Out of Stock' }}</p>
+    </div>
+
+    <!-- array Interpolation -->
+
+    <div class="section">
+        <h3>4. Array Interpolation</h3>
+        <p>Warna Pertama: {{ colors[0] }}</p>
+        <p>Warna Kedua: {{ colors[1] }}</p>
+        <p>Jumlah Warna: {{ colors.length }}</p>
+        <p>Semua Warna: {{ colors.join(', ') }}</p>
+    </div>
+
+    <!-- object Interpolation -->
+
+    <div class="section">
+        <h3>5. Object Interpolation</h3>
+        <p>Nama Produk: {{ product.name }}</p>
+        <p>Kategori: {{ product.category }}</p>
+        <p>Harga: {{ formatCurrency(product.price) }}</p>
+        <p>Stock: {{ product.stock }}</p>
+    </div>
+
+    <!-- User Info -->
+     <div class="section">
+        <h3>6. User Information</h3>
+        <p>Nama: {{ user.firstName }} {{ user.lastName }}</p>
+        <p>Email: {{ user.email }}</p>
+        <p>Usia: {{ user.age }} tahun</p>
+    </div>
+
+    <!-- method Calls -->
+    <div class="section">
+        <h3>7. Method Call Interpolation</h3>
+        <p>Nama Lengkap: {{ getFullName() }}</p>
+        <p>Total Harga: {{ formatCurrency(getTotalPrice()) }}</p>
+        <p>Harga Diskon: {{ formatCurrency(getDiscountPrice()) }}</p>
+        <p>Greeting: {{ getGreeting() }}</p>
+    </div>
+
+    <!-- Date Interpolation -->
+    <div class="section">
+        <h3>8. Date Interpolation</h3>
+        <p>Today: {{ today }}</p>
+        <p>Formatted: {{ today | date:'full' }}</p>
+        <p>Short Date: {{ today | date:'dd/MM/yyyy' }}</p>
+        <p>Time: {{ today | date:'HH:mm:ss' }}</p>
+    </div>
+
+    <!-- Expression -->
+    <div class="section">
+        <h3>9. Expression Interpolation</h3>
+        <p>10 + 20 = {{ 10 + 20 }}</p>
+        <p>Uppercase = {{ 'angular' | uppercase }}</p>
+        <p>Lowercase = {{ 'TYPESCRIPT' | lowercase }}</p>
+        <p>String Length = {{ title.length }}</p>
+        <p>Max Value = {{ Math.max(10, 20, 30, 40) }}</p>
+    </div>
+</div>
